@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Connection Test</title>
+</head>
+<body>
+    <h1>API Connection Debugger</h1>
+    <button onclick="checkHealth()">Test Connection</button>
+    <div id="result" style="margin-top:20px; padding:10px; border:1px solid #ccc;"></div>
+
+    <script>
+        async function checkHealth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = "Testing...";
+            resultDiv.style.backgroundColor = "#fff";
+            
+            try {
+                // Try localhost
+                resultDiv.innerHTML += "<br>Attempting http://localhost:5000/api/status...";
+                const res1 = await fetch('http://localhost:5000/api/status', { method: 'GET' });
+                const json1 = await res1.json();
+                resultDiv.innerHTML += `<br>✅ Localhost Success: ${JSON.stringify(json1)}`;
+                resultDiv.style.backgroundColor = "#dff0d8";
+            } catch (e) {
+                resultDiv.innerHTML += `<br>❌ Localhost Failed: ${e.message}`;
+            }
+
+            try {
+                // Try 127.0.0.1
+                resultDiv.innerHTML += "<br><br>Attempting http://127.0.0.1:5000/api/status...";
+                const res2 = await fetch('http://127.0.0.1:5000/api/status', { method: 'GET' });
+                const json2 = await res2.json();
+                resultDiv.innerHTML += `<br>✅ 127.0.0.1 Success: ${JSON.stringify(json2)}`;
+                if(resultDiv.style.backgroundColor !== "#dff0d8") resultDiv.style.backgroundColor = "#dff0d8";
+            } catch (e) {
+                resultDiv.innerHTML += `<br>❌ 127.0.0.1 Failed: ${e.message}`;
+                if(resultDiv.style.backgroundColor !== "#dff0d8") resultDiv.style.backgroundColor = "#f2dede";
+            }
+        }
+    </script>
+</body>
+</html>

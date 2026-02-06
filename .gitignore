@@ -1,0 +1,83 @@
+# ===========================
+# Lung Cancer Detection AI
+# .gitignore
+# ===========================
+
+# ==================
+# Python
+# ==================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==================
+# Node.js / Frontend
+# ==================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.next/
+out/
+
+# ==================
+# IDE / Editor
+# ==================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==================
+# Dataset & Large Files
+# ==================
+dataset/
+lidc idri archive/
+samples/
+*.mhd
+*.raw
+*.dcm
+*.nii
+*.nii.gz
+
+# ==================
+# ML Artifacts (Keep model, ignore rest)
+# ==================
+ml/outputs/logs/
+ml/outputs/visualizations/
+ml/data/
+ml/uploads/
+ml/static/results/
+
+# ==================
+# Temp & Debug Files
+# ==================
+*.log
+backend_log.txt
+debug_output*.txt
+test_api.py
+ml/check_dicom.py
+ml/debug_load.py
+ml/inspect_checkpoint.py
+ml/create_sample_dicoms.py
+
+# ==================
+# Environment
+# ==================
+.env
+.env.local
+.env.*.local
+*.pem

@@ -1,0 +1,24 @@
+# ===========================
+# Lung Cancer Detection AI
+# Python Dependencies
+# ===========================
+
+# Core ML
+torch>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Medical Imaging
+pydicom>=2.4.0
+SimpleITK>=2.3.0
+
+# Web API
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Data Processing
+pandas>=2.0.0
+Pillow>=10.0.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
